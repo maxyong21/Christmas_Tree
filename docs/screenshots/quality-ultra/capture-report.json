@@ -1,0 +1,44 @@
+[
+  {
+    "tag": "chrome-1920x1080",
+    "before": {
+      "fps": 216,
+      "avgFps": 174,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "ultra",
+      "treeParticles": 40000,
+      "drawCalls": 1
+    },
+    "stats": {
+      "fps": 213,
+      "avgFps": 209,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "ultra",
+      "treeParticles": 40000,
+      "drawCalls": 1
+    },
+    "hudOpacityWhenHidden": "0",
+    "errors": []
+  },
+  {
+    "tag": "chrome-1366x768",
+    "before": {
+      "fps": 240,
+      "avgFps": 224,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "ultra",
+      "treeParticles": 40000,
+      "drawCalls": 1
+    },
+    "stats": {
+      "fps": 240,
+      "avgFps": 239,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "ultra",
+      "treeParticles": 40000,
+      "drawCalls": 1
+    },
+    "hudOpacityWhenHidden": "0",
+    "errors": []
+  }
+]

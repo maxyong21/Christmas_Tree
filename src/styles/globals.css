@@ -1,0 +1,191 @@
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #050706;
+  --color-ink-deep: #080d0a;
+  --color-emerald: #0b5d38;
+  --color-emerald-deep: #073d29;
+  --color-gold: #d6ad55;
+  --color-champagne: #f3dfa7;
+  --color-warm: #fff4dc;
+  --color-muted: #a9aaa3;
+
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+
+  --animate-rise: rise 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  --animate-fade: fade 1.2s ease both;
+  --animate-glow: glow 3.6s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.75;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-warm);
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: rgb(214 173 85 / 0.35);
+  }
+}
+
+@layer components {
+  /* Dark translucent glass with a hairline gold edge. */
+  .glass {
+    background: linear-gradient(180deg, rgb(12 18 14 / 0.62), rgb(6 9 7 / 0.55));
+    border: 1px solid rgb(214 173 85 / 0.16);
+    backdrop-filter: blur(14px) saturate(120%);
+    box-shadow:
+      0 10px 40px -12px rgb(0 0 0 / 0.7),
+      inset 0 1px 0 rgb(243 223 167 / 0.05);
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+  }
+  .gold-text {
+    background: linear-gradient(180deg, #fff4dc 0%, #f3dfa7 38%, #d6ad55 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hud-fade {
+    transition:
+      opacity 700ms ease,
+      transform 700ms ease;
+  }
+}
+
+/* ── Phase 4: MERRY CHRISTMAS reveal ─────────────────────────────────────────── */
+@layer components {
+  .christmas-message {
+    /* Free space beside the tree (it is ~0.5 × viewport height wide at mid height). */
+    --cm-side: calc((100vw - 54vh) / 2);
+    /* "CHRISTMAS" is ~7.4em wide at its widest (start of the reveal); keep a 2.2vw margin each side. */
+    --cm-size: clamp(1rem, calc((var(--cm-side) - 4.4vw) / 7.5), 5.4rem);
+  }
+  .christmas-word {
+    position: absolute;
+    top: 44%;
+    width: var(--cm-side);
+    font-size: var(--cm-size);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.92);
+    filter: blur(10px) drop-shadow(0 0 0 rgb(214 173 85 / 0));
+    transition:
+      opacity 2.2s cubic-bezier(0.2, 0.7, 0.1, 1),
+      transform 2.6s cubic-bezier(0.2, 0.7, 0.1, 1),
+      letter-spacing 3s cubic-bezier(0.2, 0.7, 0.1, 1),
+      filter 2.2s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  .christmas-word--left {
+    left: 0;
+    text-align: right;
+    padding-right: 2.2vw;
+  }
+  .christmas-word--right {
+    right: 0;
+    text-align: left;
+    padding-left: 2.2vw;
+    transition-delay: 0.35s;
+  }
+  .christmas-message.is-visible .christmas-word {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    letter-spacing: 0.12em;
+    filter: blur(0) drop-shadow(0 0 14px rgb(243 201 120 / 0.45)) drop-shadow(0 0 38px rgb(214 173 85 / 0.28));
+  }
+  /* Leaving: fade quicker than the reveal. */
+  .christmas-message:not(.is-visible) .christmas-word {
+    transition-duration: 1.1s;
+    transition-delay: 0s;
+  }
+
+  /* Narrow / portrait: stack the words in a compact block above the footer. */
+  @media (max-aspect-ratio: 5/4), (max-width: 720px) {
+    /* The words sit over the lower branches here: a soft shade keeps them legible. */
+    .christmas-message::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 calc(22vh - 3.5rem);
+      height: calc(2.3 * clamp(1.4rem, 8.5vw, 3.2rem) + 7rem);
+      background: radial-gradient(closest-side, rgb(5 7 6 / 0.82), rgb(5 7 6 / 0.55) 55%, transparent);
+      opacity: 0;
+      transition: opacity 1.8s ease;
+    }
+    .christmas-message.is-visible::before {
+      opacity: 1;
+    }
+    .christmas-word {
+      top: auto;
+      bottom: 22vh;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 0;
+      text-align: center;
+      font-size: clamp(1.4rem, 8.5vw, 3.2rem);
+    }
+    .christmas-word--left {
+      bottom: calc(22vh + 1.15em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .christmas-word {
+      transition-property: opacity;
+      transform: translateY(-50%);
+      filter: none;
+    }
+  }
+}

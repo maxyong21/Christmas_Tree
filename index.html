@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050706" />
+    <!--
+      Privacy: the app may only open network connections to its own origin. This keeps all
+      hand tracking local and blocks the usage-metrics logger bundled in @mediapipe/tasks-vision
+      (it posts task/latency statistics to odml.pa.googleapis.com — never images — when allowed).
+    -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:" />
+    <meta name="description" content="AURORA — Interactive Christmas. Bring Christmas to life with your hands." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>AURORA — Interactive Christmas</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

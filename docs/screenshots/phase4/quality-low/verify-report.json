@@ -1,0 +1,93 @@
+{
+  "channel": "chrome",
+  "quality": "low",
+  "baseUrl": "http://localhost:5199",
+  "date": "2026-12-15T03:30:49.855Z",
+  "results": [
+    {
+      "name": "Opens dispersed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No fireworks or message before assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Message hidden while assembling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Message revealed after assembly",
+      "ok": true,
+      "detail": "3018 ms after the key press"
+    },
+    {
+      "name": "Celebration started once, fireworks running",
+      "ok": true,
+      "detail": "{\"count\":1,\"shells\":8,\"particles\":961,\"fps\":239}"
+    },
+    {
+      "name": "Message fully visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Repeated assemble input does not retrigger",
+      "ok": true,
+      "detail": "count 1"
+    },
+    {
+      "name": "Message remains visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Message fades out when dispersed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Disperse → assemble celebrates again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Space explodes the tree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Explode → assemble celebrates again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Message fits 1920×1080",
+      "ok": true,
+      "detail": "[{\"left\":325,\"right\":626,\"bottom\":521},{\"left\":1294,\"right\":1814,\"bottom\":521}]"
+    },
+    {
+      "name": "Message fits 1366×768",
+      "ok": true,
+      "detail": "[{\"left\":231,\"right\":446,\"bottom\":371},{\"left\":920,\"right\":1291,\"bottom\":371}]"
+    },
+    {
+      "name": "Message fits 1024×768",
+      "ok": true,
+      "detail": "[{\"left\":148,\"right\":282,\"bottom\":359},{\"left\":742,\"right\":973,\"bottom\":359}]"
+    },
+    {
+      "name": "Message fits 390×844",
+      "ok": true,
+      "detail": "[{\"left\":131,\"right\":259,\"bottom\":607},{\"left\":84,\"right\":306,\"bottom\":646}]"
+    },
+    {
+      "name": "No console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

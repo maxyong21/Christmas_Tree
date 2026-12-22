@@ -1,0 +1,128 @@
+{
+  "channel": "chrome",
+  "quality": "high",
+  "baseUrl": "http://localhost:5180",
+  "date": "2026-12-14T06:03:17.714Z",
+  "results": [
+    {
+      "name": "Space → EXPLODED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Space → DISPERSED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R → TREE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Explode button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Disperse button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Assemble button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FPS readings (tree / exploded / dispersed)",
+      "ok": true,
+      "detail": "{\"tree\":239,\"exploded\":240,\"dispersed\":240}"
+    },
+    {
+      "name": "Camera + local model start → running",
+      "ok": true,
+      "detail": "Show your hand after 2475 ms"
+    },
+    {
+      "name": "Status exposed to app",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Webcam stream live while tracking",
+      "ok": true,
+      "detail": "[\"live\"]"
+    },
+    {
+      "name": "Gesture label shown",
+      "ok": true,
+      "detail": "WAITING FOR HAND"
+    },
+    {
+      "name": "Preview canvas visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FPS while tracking",
+      "ok": true,
+      "detail": "238 fps"
+    },
+    {
+      "name": "Stop camera → every track ended",
+      "ok": true,
+      "detail": "[\"ended\"]"
+    },
+    {
+      "name": "Hidden video element removed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Status after stop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C toggles camera off and releases it",
+      "ok": true,
+      "detail": "[\"ended\",\"ended\"]"
+    },
+    {
+      "name": "Mouse orbit still changes the view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No unexpected console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Denied permission → clear status",
+      "ok": true,
+      "detail": "Permission denied"
+    },
+    {
+      "name": "Retry button offered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mouse/keyboard still work after denial",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Missing webcam → clear status",
+      "ok": true,
+      "detail": "No camera found"
+    }
+  ]
+}

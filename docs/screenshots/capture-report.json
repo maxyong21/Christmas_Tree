@@ -1,0 +1,78 @@
+[
+  {
+    "tag": "chrome-1920x1080",
+    "before": {
+      "fps": 239,
+      "avgFps": 206,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "stats": {
+      "fps": 240,
+      "avgFps": 239,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "hudOpacityWhenHidden": "0",
+    "errors": []
+  },
+  {
+    "tag": "chrome-1366x768",
+    "before": {
+      "fps": 240,
+      "avgFps": 226,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "stats": {
+      "fps": 240,
+      "avgFps": 239,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "hudOpacityWhenHidden": "0",
+    "errors": []
+  },
+  {
+    "tag": "msedge-1920x1080",
+    "before": {
+      "fps": 239,
+      "avgFps": 205,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "stats": {
+      "fps": 240,
+      "avgFps": 239,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "hudOpacityWhenHidden": "0",
+    "errors": []
+  },
+  {
+    "tag": "msedge-1366x768",
+    "before": {
+      "fps": 240,
+      "avgFps": 225,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "stats": {
+      "fps": 240,
+      "avgFps": 239,
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 890M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "quality": "medium",
+      "treeParticles": 12000
+    },
+    "hudOpacityWhenHidden": "0",
+    "errors": []
+  }
+]
