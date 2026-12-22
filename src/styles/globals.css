@@ -2,6 +2,9 @@
 @import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
+/* Full-size HUD: wide enough and tall enough (not a phone in portrait or landscape). */
+@custom-variant roomy (@media (min-width: 640px) and (min-height: 500px));
+
 @theme {
   --color-ink: #050706;
   --color-ink-deep: #080d0a;
@@ -178,6 +181,24 @@
     }
     .christmas-word--left {
       bottom: calc(22vh + 1.15em);
+    }
+  }
+
+  /* Portrait phones: the camera frames the tree low (CameraRig, aspect < 0.8), so the words
+     take the open sky under the header, clear of the tree and of the bottom controls. */
+  @media (max-aspect-ratio: 4/5) {
+    .christmas-message::before {
+      inset: 0 0 auto;
+      height: calc(2.3 * clamp(1.4rem, 8.5vw, 3.2rem) + max(5rem, 9vh) + 3rem);
+      background: linear-gradient(to bottom, rgb(5 7 6 / 0.55), rgb(5 7 6 / 0.35) 70%, transparent);
+    }
+    .christmas-word {
+      top: calc(max(5rem, 9vh) + 1.15em);
+      bottom: auto;
+    }
+    .christmas-word--left {
+      top: max(5rem, 9vh);
+      bottom: auto;
     }
   }
 

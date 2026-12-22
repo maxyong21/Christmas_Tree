@@ -26,7 +26,7 @@ function ModeButton({ mode, active, onSelect }: { mode: ControlMode; active: boo
       onClick={() => onSelect(mode)}
       aria-pressed={active}
       title={mode === 'hand' ? 'Hand control — webcam (C)' : 'Mouse control (C)'}
-      className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[0.62rem] uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60 ${
+      className={`flex flex-1 items-center justify-center min-w-0 gap-1 rounded-full px-1.5 py-1.5 text-[0.58rem] uppercase tracking-[0.1em] roomy:gap-1.5 roomy:px-3 roomy:text-[0.62rem] roomy:tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60 ${
         active ? 'bg-gold/20 text-champagne' : 'text-muted/70 hover:text-champagne'
       }`}
     >
@@ -53,7 +53,7 @@ export function HandControlPanel({ interactive }: { interactive: boolean }) {
 
   return (
     <section
-      className={`glass absolute bottom-[clamp(1.1rem,3.2vh,2.25rem)] left-[clamp(1.25rem,3vw,2.75rem)] w-[11.5rem] rounded-2xl p-2.5 ${interactive ? 'pointer-events-auto' : ''}`}
+      className={`glass absolute bottom-[clamp(1.1rem,3.2vh,2.25rem)] left-[clamp(1.25rem,3vw,2.75rem)] w-[9.5rem] rounded-2xl p-2 roomy:w-[11.5rem] roomy:p-2.5 ${interactive ? 'pointer-events-auto' : ''}`}
       aria-label="Control mode"
       data-testid="hand-panel"
     >
@@ -63,7 +63,7 @@ export function HandControlPanel({ interactive }: { interactive: boolean }) {
       </div>
 
       {handMode && (
-        <div className="mt-2.5 flex flex-col items-center gap-2">
+        <div className="mt-2 flex flex-col items-center gap-1.5 roomy:mt-2.5 roomy:gap-2">
           <p className="flex w-full items-center gap-2 px-1 text-[0.66rem] text-warm/80" role="status" aria-live="polite" data-testid="camera-status">
             <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${statusTone(status, hand)}`} />
             <span className="truncate">{running ? (hand ? 'Hand tracked' : 'Show your hand') : CAMERA_STATUS_LABEL[status]}</span>
@@ -94,7 +94,7 @@ export function HandControlPanel({ interactive }: { interactive: boolean }) {
             <button
               type="button"
               onClick={() => setMode('mouse')}
-              className="flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.6rem] uppercase tracking-[0.2em] text-muted/70 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60"
+              className="hidden items-center roomy:flex gap-1.5 rounded-full px-3 py-1 text-[0.6rem] uppercase tracking-[0.2em] text-muted/70 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60"
               data-testid="stop-camera"
             >
               <CameraOff size={11} strokeWidth={1.6} /> Stop camera

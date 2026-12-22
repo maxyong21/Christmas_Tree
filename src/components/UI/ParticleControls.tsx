@@ -17,7 +17,7 @@ export function ParticleControls({ interactive }: { interactive: boolean }) {
       className={`absolute bottom-[clamp(1.1rem,3.2vh,2.25rem)] right-[clamp(1.25rem,3vw,2.75rem)] flex flex-col items-end gap-2 ${interactive ? 'pointer-events-auto' : ''}`}
       aria-label="Particle state"
     >
-      <div className="flex gap-2" role="group" aria-label="Particle state">
+      <div className="flex gap-1.5 roomy:gap-2" role="group" aria-label="Particle state">
         {STATES.map(({ state, label, Icon, hint }) => {
           const active = current === state;
           return (
@@ -31,7 +31,7 @@ export function ParticleControls({ interactive }: { interactive: boolean }) {
                 particleEngine.setIntensity(1);
                 particleEngine.setState(state, 'ui');
               }}
-              className={`glass grid h-10 w-10 place-items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60 ${
+              className={`glass grid h-9 w-9 place-items-center rounded-full transition-colors roomy:h-10 roomy:w-10 duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60 ${
                 active ? 'border-gold/55 text-champagne' : 'text-champagne/60 hover:border-gold/50 hover:text-champagne'
               }`}
               data-testid={`particle-${state.toLowerCase()}`}
@@ -41,7 +41,7 @@ export function ParticleControls({ interactive }: { interactive: boolean }) {
           );
         })}
       </div>
-      <p className="eyebrow pr-1 text-[0.5rem] text-muted/60">
+      <p className="eyebrow hidden pr-1 text-[0.5rem] text-muted/60 [@media(hover:hover)_and_(min-width:640px)]:block">
         Space cycle <span className="mx-1.5 text-gold/50">·</span> R assemble
       </p>
     </section>

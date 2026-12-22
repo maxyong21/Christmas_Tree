@@ -14,7 +14,7 @@ function IconButton({ label, shortcut, onClick, children }: { label: string; sho
       onClick={onClick}
       aria-label={label}
       title={shortcut ? `${label} (${shortcut})` : label}
-      className="glass grid h-10 w-10 place-items-center rounded-full text-champagne/80 transition-colors duration-300 hover:border-gold/50 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60"
+      className="glass grid h-9 w-9 place-items-center rounded-full text-champagne/80 roomy:h-10 roomy:w-10 transition-colors duration-300 hover:border-gold/50 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60"
     >
       {children}
     </button>
@@ -77,16 +77,16 @@ export function HUD() {
         aria-hidden={!uiVisible}
         data-testid="hud"
       >
-        <header className="absolute left-[clamp(1.25rem,3vw,2.75rem)] top-[clamp(1.1rem,3vh,2.25rem)] flex items-center gap-3.5">
+        <header className="absolute left-[clamp(1.25rem,3vw,2.75rem)] top-[clamp(1.1rem,3vh,2.25rem)] flex items-center gap-2.5 roomy:gap-3.5">
           <StarGlyph size={22} className="drop-shadow-[0_0_8px_rgba(243,223,167,0.6)]" />
           <div>
-            <p className="gold-text font-display text-[1.7rem] font-normal leading-none tracking-[0.32em]">AURORA</p>
-            <p className="eyebrow mt-1.5 text-[0.56rem] text-muted/80">Interactive Christmas</p>
+            <p className="gold-text font-display text-[1.25rem] font-normal leading-none tracking-[0.28em] roomy:text-[1.7rem] roomy:tracking-[0.32em]">AURORA</p>
+            <p className="eyebrow mt-1.5 hidden text-[0.56rem] text-muted/80 roomy:block">Interactive Christmas</p>
           </div>
         </header>
 
         <nav
-          className={`absolute right-[clamp(1.25rem,3vw,2.75rem)] top-[clamp(1.1rem,3vh,2.25rem)] flex gap-2.5 ${shown ? 'pointer-events-auto' : ''}`}
+          className={`absolute right-[clamp(1.25rem,3vw,2.75rem)] top-[clamp(1.1rem,3vh,2.25rem)] flex gap-1.5 roomy:gap-2.5 ${shown ? 'pointer-events-auto' : ''}`}
           aria-label="Experience controls"
         >
           <MusicControls interactive={shown} />
@@ -103,7 +103,7 @@ export function HUD() {
           )}
         </nav>
 
-        <footer className="absolute bottom-[clamp(1.1rem,3.2vh,2.25rem)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-center">
+        <footer className="absolute bottom-[clamp(1.1rem,3.2vh,2.25rem)] left-1/2 hidden -translate-x-1/2 min-[1100px]:[@media(min-height:560px)]:flex flex-col items-center gap-2 text-center">
           <p className="font-display text-lg italic text-warm/70">Bring Christmas to life with your hands.</p>
           <p className="eyebrow whitespace-nowrap text-[0.56rem] text-muted/60">
             Drag to rotate <span className="mx-2 text-gold/50">·</span> Scroll to zoom <span className="mx-2 text-gold/50">·</span>

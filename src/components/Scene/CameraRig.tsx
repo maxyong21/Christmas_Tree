@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ComponentRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Spherical, Vector3 } from 'three';
@@ -12,6 +12,17 @@ export const CAMERA_DEFAULT = {
   spherical: new Spherical(15.2, Math.PI * 0.475, 0),
 };
 const INTRO_FROM = new Spherical(23, Math.PI * 0.37, -0.7);
+
+/**
+ * Portrait phones: pull back and aim higher so the tree sits in the lower part of the
+ * frame, leaving open sky under the header for MERRY CHRISTMAS (see globals.css).
+ */
+const PORTRAIT_ASPECT = 0.8;
+const CAMERA_PORTRAIT = {
+  target: new Vector3(0, 1.5, 0),
+  spherical: new Spherical(19, Math.PI * 0.475, 0),
+};
+const homeFor = (aspect: number) => (aspect < PORTRAIT_ASPECT ? CAMERA_PORTRAIT : CAMERA_DEFAULT);
 
 interface Flight {
   from: Spherical;
@@ -37,11 +48,15 @@ export function CameraRig() {
   const controls = useRef<OrbitControlsImpl>(null);
   const camera = useThree((s) => s.camera);
   const domElement = useThree((s) => s.gl.domElement);
+  const portrait = useThree((s) => s.size.width / Math.max(1, s.size.height) < PORTRAIT_ASPECT);
+  const home = portrait ? CAMERA_PORTRAIT : CAMERA_DEFAULT;
+  // The controls' target prop stays at the first framing; later re-framing is animated by flyHome.
+  const [initialTarget] = useState(() => home.target.toArray());
   const flight = useRef<Flight | null>({
     from: INTRO_FROM.clone(),
-    to: CAMERA_DEFAULT.spherical.clone(),
-    fromTarget: CAMERA_DEFAULT.target.clone(),
-    toTarget: CAMERA_DEFAULT.target.clone(),
+    to: home.spherical.clone(),
+    fromTarget: home.target.clone(),
+    toTarget: home.target.clone(),
     elapsed: 0,
     duration: 4.2,
   });
@@ -51,16 +66,27 @@ export function CameraRig() {
     const c = controls.current;
     if (!c) return;
     const from = new Spherical().setFromVector3(tmp.off.copy(camera.position).sub(c.target));
-    const to = CAMERA_DEFAULT.spherical.clone();
+    const h = homeFor(domElement.clientWidth / Math.max(1, domElement.clientHeight));
+    const to = h.spherical.clone();
     to.theta = shortestAngle(from.theta, to.theta);
-    flight.current = { from, to, fromTarget: c.target.clone(), toTarget: CAMERA_DEFAULT.target.clone(), elapsed: 0, duration: 1.6 };
+    flight.current = { from, to, fromTarget: c.target.clone(), toTarget: h.target.clone(), elapsed: 0, duration: 1.6 };
   };
 
   // Place the camera at the intro start before the first frame.
   useEffect(() => {
-    camera.position.setFromSpherical(INTRO_FROM).add(CAMERA_DEFAULT.target);
-    camera.lookAt(CAMERA_DEFAULT.target);
-  }, [camera]);
+    const h = homeFor(domElement.clientWidth / Math.max(1, domElement.clientHeight));
+    camera.position.setFromSpherical(INTRO_FROM).add(h.target);
+    camera.lookAt(h.target);
+  }, [camera, domElement]);
+
+  // Rotating the phone between portrait and landscape re-frames the tree.
+  const firstPortrait = useRef(portrait);
+  useEffect(() => {
+    if (portrait === firstPortrait.current) return;
+    firstPortrait.current = portrait;
+    flyHome();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [portrait]);
 
   useEffect(() => {
     domElement.addEventListener('dblclick', flyHome);
@@ -92,7 +118,7 @@ export function CameraRig() {
     <OrbitControls
       ref={controls}
       makeDefault
-      target={CAMERA_DEFAULT.target.toArray()}
+      target={initialTarget}
       enableDamping
       dampingFactor={0.06}
       rotateSpeed={0.55}

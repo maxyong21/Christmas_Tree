@@ -79,7 +79,7 @@ export function HandPreview() {
   return (
     <canvas
       ref={canvas}
-      className="block h-[108px] w-[144px] rounded-lg border border-gold/15 bg-ink-deep/80"
+      className="block h-[72px] w-[96px] rounded-lg roomy:h-[108px] roomy:w-[144px] border border-gold/15 bg-ink-deep/80"
       style={{ aspectRatio: `${W} / ${H}` }}
       aria-label="Webcam preview with tracked hand"
       data-testid="hand-preview"
