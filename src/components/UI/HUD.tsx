@@ -6,6 +6,7 @@ import { StarGlyph } from './StarGlyph';
 import { MusicControls } from './MusicControls';
 import { HandControlPanel } from './HandControlPanel';
 import { ParticleControls } from './ParticleControls';
+import { useCelebrationCalm } from '../../hooks/useCelebrationCalm';
 
 function IconButton({ label, shortcut, onClick, children }: { label: string; shortcut?: string; onClick: () => void; children: ReactNode }) {
   return (
@@ -68,6 +69,9 @@ export function HUD() {
   }, []);
 
   const shown = uiVisible && mounted;
+  // Once the tree is built and greeted, the bottom panels fade so the scene is unobstructed.
+  const calm = useCelebrationCalm();
+  const panelsShown = shown && !calm;
 
   return (
     <>
@@ -112,8 +116,10 @@ export function HUD() {
           </p>
         </footer>
 
-        <HandControlPanel interactive={shown} />
-        <ParticleControls interactive={shown} />
+        <div className="hud-fade" style={{ opacity: calm ? 0 : 1 }} data-testid="hud-panels" data-calm={calm}>
+          <HandControlPanel interactive={panelsShown} />
+          <ParticleControls interactive={panelsShown} />
+        </div>
       </div>
       <HiddenHint visible={!uiVisible} />
     </>
